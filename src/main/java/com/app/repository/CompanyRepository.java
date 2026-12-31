@@ -14,4 +14,7 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
 	// WHERE approved = false. "False" is a keyword, so no parameter is needed.
 	// Many rows can match, so it returns a List (empty if none, never null).
 	List<Company> findByApprovedFalse();
+
+	// nested property : company.recruiter.email
+	Optional<Company> findByRecruiterEmail(String email);
 }

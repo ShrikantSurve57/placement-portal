@@ -36,7 +36,9 @@ public class SecurityConfig {
 				// missing or bad token = 401
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/**", "/error").permitAll()
-						.requestMatchers("/api/student/**").hasRole("STUDENT").anyRequest().authenticated())
+						.requestMatchers("/api/student/**").hasRole("STUDENT").requestMatchers("/api/recruiter/**")
+						.hasRole("RECRUITER").requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest()
+						.authenticated())
 				.addFilterBefore(new JwtFilter(jwtUtil), UsernamePasswordAuthenticationFilter.class);
 		return http.build();
 	}
