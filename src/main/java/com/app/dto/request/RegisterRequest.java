@@ -1,4 +1,4 @@
-package com.app.dto;
+package com.app.dto.request;
 
 import com.app.enums.Role;
 

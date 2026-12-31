@@ -10,4 +10,7 @@ public interface StudentProfileRepository extends JpaRepository<StudentProfile, 
 	// add a method to find the user by their user id
 	// added optional because handle the NPE...
 	Optional<StudentProfile> findByUserId(Long userId);
+	
+	//nested property : profile.user.email (the email come from the JWT)
+	Optional<StudentProfile> findByUserEmail(String email);
 }

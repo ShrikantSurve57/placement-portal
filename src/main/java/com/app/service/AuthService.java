@@ -5,9 +5,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.app.dto.LoginRequest;
-import com.app.dto.LoginResponse;
-import com.app.dto.RegisterRequest;
+import com.app.dto.request.LoginRequest;
+import com.app.dto.request.RegisterRequest;
+import com.app.dto.response.LoginResponse;
 import com.app.entity.User;
 import com.app.enums.Role;
 import com.app.repository.UserRepository;
