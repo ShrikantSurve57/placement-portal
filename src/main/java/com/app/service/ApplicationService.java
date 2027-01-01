@@ -1,6 +1,7 @@
 package com.app.service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -39,6 +40,11 @@ public class ApplicationService {
 		Application application = Application.builder().student(student).job(job).build();
 
 		return toResponse(applicationRepository.save(application));
+	}
+
+	@Transactional(readOnly = true)
+	public List<ApplicationResponse> myApplications(String email) {
+		return applicationRepository.findByStudentId(profileOf(email).getId()).stream().map(this::toResponse).toList();
 	}
 
 	private void checkEligibility(StudentProfile s, Job j) {
