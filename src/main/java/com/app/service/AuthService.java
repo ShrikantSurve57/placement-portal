@@ -31,7 +31,7 @@ public class AuthService {
 
 		// one account per email
 		if (userRepository.existsByEmail(req.email())) {
-			throw new ResponseStatusException(HttpStatus.CONFLICT);
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
 		}
 
 		User user = User.builder().name(req.name()).email(req.email()).password(passwordEncoder.encode(req.password()))

@@ -37,7 +37,7 @@ public class CompanyService {
 										.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED)))
 								.build());
 		// a renamed company has to be approved again
-		if (req.name().equals(company.getName())) {
+		if (!req.name().equals(company.getName())) {
 			company.setApproved(false);
 		}
 		company.setName(req.name());
