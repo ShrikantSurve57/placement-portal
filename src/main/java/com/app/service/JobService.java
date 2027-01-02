@@ -40,8 +40,7 @@ public class JobService {
 
 	@Transactional(readOnly = true)
 	public List<JobResponse> myJobs(String email) {
-		return jobRepository.findByCompanyApprovedTrueAndLastDateGreaterThanEqual(LocalDate.now()).stream()
-				.map(this::toResponse).toList();
+		return jobRepository.findByCompanyId(companyOf(email).getId()).stream().map(this::toResponse).toList();
 	}
 
 	@Transactional(readOnly = true)
